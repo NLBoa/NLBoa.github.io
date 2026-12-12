@@ -1,5 +1,17 @@
 # A cat on the desk
 
+**Parked since 2026-12-12: the cat is off the desk** (Noah: "Can you remove the cat then push"). Nothing of it is built into the site or shipped. Everything below describes it as it was, and still holds for the code, which is kept and unit-tested.
+
+To put it back (only if Noah asks):
+
+1. `npm run assets:cat` to make `public/models/cat.bin` again (it is generated, and was deleted from the repository).
+2. In `src/scene/Scene.tsx`, bring back `const Cat = lazy(() => import("./objects/Cat"));` and, after the desk's `<Suspense>`, `{ready && (<Suspense fallback={null}><Cat /></Suspense>)}`.
+3. Move `scripts/checks/parked/desk-cat.mjs` back to `scripts/checks/` and delete `scripts/checks/no-cat.mjs`.
+4. In `scripts/flows.mjs` ("direct load does not fly the camera") and `scripts/share-image.mjs`, wait for `window.__cat` again before counting frames or taking the picture.
+5. `npm run share-image`, so the link preview shows it.
+
+Or revert the commit "The cat is off the desk", which undoes all of the above at once.
+
 Branch: `feature/desk-cat` (from `main`, 2026-11-20). Merged into `main` and published 2026-11-21 (Noah: "Merge it", then "Publish it").
 
 Noah sent a photo of his cat, a grey tabby Siberian, and asked for it to live on the site "as a sentient creature" so the site feels "less stale and more representative of who I am". Two found models were shown and turned down ("I don't like either. Instead create your own"). He asked for a smooth cat, a coat that "should feel like actual fur", smooth movement, and five emotes: purr ("where it shakes a little"), clean, loaf, roll over, stare ("feels as though it stares at the user").

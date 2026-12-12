@@ -2,7 +2,7 @@
 
 import { ContactShadows } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useRef } from "react";
+import { Suspense, useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import { Vector3, setConsoleFunction, type Camera } from "three";
 import CameraRig from "./CameraRig";
 import { byId } from "./interactive";
@@ -19,8 +19,9 @@ import { Hotspots, SceneLabel, labelFor } from "./SceneUI";
 import { rootRem, sideBand } from "./band";
 import { selectActive, useScene } from "./store";
 
-// The cat arrives after the desk: its own chunk and model, and never part of the baked shadows.
-const Cat = lazy(() => import("./objects/Cat"));
+// The cat is off the desk (Noah, 2026-12-12: "remove the cat"). It is not imported here, so none
+// of it is built into the site. Its code is still in objects/Cat.tsx and cat/, and
+// docs/features/desk-cat.md says how to put it back.
 
 declare global {
   interface Window {
@@ -225,11 +226,6 @@ export default function Scene() {
             <Ready />
             <Pulse />
           </Suspense>
-          {ready && (
-            <Suspense fallback={null}>
-              <Cat />
-            </Suspense>
-          )}
           {STATS && <Stats />}
         </Canvas>
       </div>
