@@ -28,6 +28,7 @@ Priorities, in order: (1) any project is readable within two clicks, on a phone 
 - **The weather rests after a page has arrived: merged into `main` and published 2026-11-18** (Noah: "Yes, do it" to removing the last hitch when a page opens, then "Publish it"). See the last 2026-11-18 decisions below. The branch `weather-rest-later` still exists locally and is fully contained in `main`. Live site checked after the deploy in Chrome: every route 200, a parked project and an unknown address 404; opening Projects from the desk, the weather is still running as the page arrives and rests 1.5 s later; back on the desk it runs again at once; a page loaded directly rests at once; beside a project page it keeps going; behind About no label and no hand cursor; no frame over 17 ms; an empty console. Not measured on the live site in Safari or DuckDuckGo (`npm run frames` measures the local build, which is the same code).
 - **A cat on the desk: merged into `main` and published 2026-11-21** (Noah: "Merge it", then "Publish it"). Noah turned down two found models ("create your own"), so it is made in code. After seeing it he ruled: no drawn lines or stripes on it; it sits on the left side of the desk; and it only lies in the loaf, breathes and watches the pointer. The five emotes he first asked for (purr, clean, loaf, roll over, stare) are built and tested but switched off. Everything about it is in `docs/features/desk-cat.md`: read that before touching `src/scene/cat/`. The branches `feature/desk-cat` and `cat-watches-pointer` still exist locally and are fully contained in `main`. Before the push: 175 unit tests, and all 353 browser checks against the production build. Live site checked after the deploy in Chrome, with pictures: every route 200, a parked project and an unknown address 404, the cat's model served, the cat on the left of the desk at both sizes, its head turning to the pointer at the right, the near left and the top, still breathing after the pointer has rested, a click on it opens nothing, Projects opens, an empty console at both sizes. Not measured on the live site in Safari or DuckDuckGo, on battery, or on a real phone.
 - **The phone home page: merged into `main` and published 2026-11-21** (Noah: "Merge it", then "Publish it"). He sent a screenshot from his phone and asked for a better phone experience, chose "Desk on top, tiles" from four options and approved the design. The branch `phone-home` still exists locally and is fully contained in `main`. On an upright window the desk is a banner across the top and the five projects plus "More on GitHub" are tiles under it; the list that sat over the desk's legs is gone. Everything about it is in `docs/features/phone-home.md`. Before the push: 184 unit tests, and all 384 browser checks against the production build. Live site checked after the deploy in Chrome, with pictures: every route 200, a parked project and an unknown address 404; at 390 × 660 and 375 × 553 the banner and all six tiles on one screen with no scrolling, a tap on a tile opens its project, a tap on the left monitor opens Projects; at 1440 × 900 the desk fills the window and there are no tiles; an empty console at all three sizes. **Not tried on a real phone**, and not measured in Safari's engine: how smooth it is there, and whether the banner jumps as the browser's bars move, is still for Noah's phone to say.
+- **The cat is off the desk: merged into `main` and published 2026-12-12** (Noah: "Can you remove the cat then push"). Only the cat went; the orb, the city and everything else are as they were. It is parked, not deleted: nothing of it is built into the site or shipped (no chunk, no model file), but its code and unit tests are still in the repository. See the 2026-12-12 decision below and the top of `docs/features/desk-cat.md` for how to put it back. The branch `remove-cat` still exists locally and is fully contained in `main`. Before the push: 184 unit tests, and all 373 browser checks against the production build. The link-preview image was re-captured without the cat.
 - Stop at the end of each phase, show screenshots at 1440×900 and 390×844, and wait.
 
 ## Stack
@@ -44,7 +45,7 @@ Priorities, in order: (1) any project is readable within two clicks, on a phone 
 - `npm run dev` — dev server on :3000
 - `npm run build` (writes the static site to `out/`), `npm run preview` (serves `out/` like GitHub Pages, port 3200), `npm run lint`, `npm test` (vitest, pure logic only)
 - `npm run checkpoint -- <label> [route]` — with the dev server running: screenshots at both review sizes into `docs/checkpoints/`, triangles, draw calls, frames drawn while idle, 3D asset bytes, open TODOs. Uses the installed Google Chrome through playwright-core.
-- `npm run flows` — with the dev server running: about 380 end-to-end checks (hover, click, Esc, Back, Tab order, direct URLs, 404, no WebGL, reduced motion, phone) plus page screenshots
+- `npm run flows` — with the dev server running: about 370 end-to-end checks (hover, click, Esc, Back, Tab order, direct URLs, 404, no WebGL, reduced motion, phone) plus page screenshots
 - `npm run frames -- Safari` (or `DuckDuckGo`, `--runs 3`, `--css "<rules>"`) — after `npm run build`: opens the built site in that browser and reports frame times while resting, moving the pointer, opening Projects and closing it. The only check that runs in Safari's engine; it brings that browser to the front, so it is not part of `flows`. `--css` repeats the visit with extra rules (for example `.city{display:none}`) to find what costs.
 - `npm run todos` — list every `TODO(noah)` in the content files
 - `npm run share-image` — re-captures `src/app/opengraph-image.png` (1200×630) from the running site; run it again after the look or the content on the screens changes
@@ -52,8 +53,8 @@ Priorities, in order: (1) any project is readable within two clicks, on a phone 
 - `npm run assets:models` — `assets-src/keyboard.glb` → `public/models/keyboard-keys.glb` (crop, normalize, meshopt, WebP ≤ 1024 px)
 - `npm run assets:images` — `assets-src/projects/<slug>/*.png|jpg` → `public/projects/<slug>/*.webp` (max 1600 px wide); prints each file's pixel size for the content file
 - `npm run assets:resume -- "/path/to/Resume.pdf"` — a new résumé: copies the PDF into `public/resume/`, draws each page to WebP and writes `src/content/resume-data.json` (links, text, date). Uses pdf.js in the installed Chrome.
-- `npm run assets:cat` — rebuilds `public/models/cat.bin` from the cat's shape in `src/scene/cat/build/` (Node runs those TypeScript files directly, so they import each other with `.ts`)
-- `npm run cat:film -- <emote|all|still>` — with the dev server running: plays an emote in Chrome and lays twelve frames on one sheet in `test-results/cat/` (`--desk` for the visitor's view, `still --pose sit` for one picture)
+- `npm run assets:cat` — (the cat is parked since 2026-12-12, and its model file is not in the repository; this is how to make it again) rebuilds `public/models/cat.bin` from the cat's shape in `src/scene/cat/build/` (Node runs those TypeScript files directly, so they import each other with `.ts`)
+- `npm run cat:film -- <emote|all|still>` — (needs the cat back on the desk) with the dev server running: plays an emote in Chrome and lays twelve frames on one sheet in `test-results/cat/` (`--desk` for the visitor's view, `still --pose sit` for one picture)
 - `npm run assets:textures` — downloads the Poly Haven walnut maps into `assets-src/textures/` and writes WebP into `public/textures/`
 
 ## Layout
@@ -83,8 +84,8 @@ src/scene/       layout.ts      every size and position in meters (single source
                  SceneUI.tsx    DOM beside the canvas: label, hotspot links
                  SceneMount.tsx WebGL check, error boundary, dynamic import with ssr: false
                  Lights.tsx, materials.ts, geometry.ts
-                 objects/       Room, Monitors, StreamDeck, PenCup, Keyboard, Orb, Cat
-                 cat/           the cat: rig.ts (skeleton), build/ (shape -> model file), fur.ts, body.ts,
+                 objects/       Room, Monitors, StreamDeck, PenCup, Keyboard, Orb, Cat (parked: not mounted)
+                 cat/           the cat, parked since 2026-12-12 (still tested, not built into the site): rig.ts (skeleton), build/ (shape -> model file), fur.ts, body.ts,
                                 pose.ts + stances.ts, motion.ts (clips, emotes, idle life), brain.ts (what it decides)
                  Rain.tsx, City.tsx (+ skyline.ts)  the weather and the city behind it: page layers, CSS only
                  band.ts        the strip beside a project page where the room shows
@@ -92,7 +93,7 @@ src/scene/       layout.ts      every size and position in meters (single source
                  orb.ts         where the orb looks (pure, tested)
                  textures/      screens.ts, useScreenTexture.ts, keyIcons.ts
 scripts/         checkpoint.mjs, flows.mjs, browser-frames.mjs, optimize-models.mjs, fetch-textures.mjs
-public/models/   keyboard-keys.glb, cat.bin (generated: never edit)      public/textures/  walnut-diff.webp, walnut-normal.webp
+public/models/   keyboard-keys.glb (generated: never edit)      public/textures/  walnut-diff.webp, walnut-normal.webp
 docs/checkpoints/ screenshots from each phase
 reference/       desk-reference.jpg (+ original HEIC)   — git-ignored
 assets-src/      keyboard.glb, textures/                — git-ignored
@@ -226,12 +227,12 @@ assets-src/      keyboard.glb, textures/                — git-ignored
 - 2026-11-21 — **The cat has one position.** `CAT.phonePosition` existed because the old phone view cut off the desk's ends; the banner shows the whole desk, so it sits where Noah put it on every screen.
 - 2026-11-21 — **`.claude/launch.json` has `portfolio-preview`** (`npm run preview`, port 3200), so the built site can be served from the app for the production-build checks.
 
+- 2026-12-12 — **The cat is off the desk** (Noah: "Can you remove the cat then push"). Parked like SKIBUS, not deleted, so it can come back: `Scene.tsx` no longer imports or mounts `objects/Cat.tsx`, so no cat chunk is built; `public/models/cat.bin` is deleted (`npm run assets:cat` makes it again); its browser checks are in `scripts/checks/parked/desk-cat.mjs`, where `npm run flows` does not run them; `scripts/checks/no-cat.mjs` checks that nothing of it is on the page or the site. `src/scene/cat/`, `CAT` in `layout.ts`, the unit tests and the two npm scripts stay. With it gone the 2026-11-11 rule holds with no exception again: **nothing on the desk draws frames on a timer.** Do not put the cat back without asking; the steps are at the top of `docs/features/desk-cat.md`.
+
 ## Open questions for Noah
 
 Every story is a draft for Noah to read. Aegis Orbit: role wording; teammates and who built what; any result at Technica; whether the README's figures belong; which parts of the sandbox HUD were his; OK to use the two screenshots. Argus: OK to use the two demo-data screenshots; order of the steps; whether the FlowSavvy hand-off is described correctly. Jupiterp: a usage figure, if the maintainers have one. Smart Display: whether the tap-to-light chain is right for the board; whether to name the roommates. Shell: whether each replayed output matches what the shell prints. MID: what it does; whether to link its public repository.
 
 The phone home page: how it feels on his real phone (smoothness, and whether the banner jumps as the browser's bars move); whether the tiles should carry a line of summary after all.
 
-The cat: whether it now looks enough like his cat (coat, face, eye color, size); its place on the desk; whether it should keep blinking (he asked for "only breathing"; the blink was kept as a judgment call).
-
-See `npm run todos` for content gaps (some roles, images, "Outside of code", MID details). Beyond those: whether to keep the cropped full-size keyboard model or supply a compact one, an optional `assets-src/pencup.jpg` pattern for the pen cup, and a frame-rate check on a real phone (more pressing now that the cat is drawn in half a million triangles).
+See `npm run todos` for content gaps (some roles, images, "Outside of code", MID details). Beyond those: whether to keep the cropped full-size keyboard model or supply a compact one, an optional `assets-src/pencup.jpg` pattern for the pen cup, and a frame-rate check on a real phone.

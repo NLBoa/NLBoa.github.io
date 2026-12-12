@@ -31,7 +31,9 @@ function check(name, ok, detail = "") {
 const browser = await chromium.launch({ channel: "chrome" });
 
 /**
- * Opens a page. The cat on the desk is held still unless `cat: true` is passed: it breathes, so
+ * Opens a page. (The cat is off the desk since 2026-12-12, so the hold below does nothing; it is
+ * kept for the day the cat comes back. Its checks are parked in scripts/checks/parked/.)
+ * The cat on the desk is held still unless `cat: true` is passed: it breathes, so
  * it redraws the desk all the time, and most checks here count frames to prove that nothing
  * else does. Its own checks (scripts/checks/desk-cat.mjs) let it live.
  */
@@ -184,8 +186,6 @@ if (only) break everything;
   check("/projects/argus is in the server's HTML", html.includes("Always-on course hub") && html.includes("What I built"));
   await page.waitForSelector("main.page h1");
   await sceneReady(page);
-  // The cat arrives a moment after the desk and draws one frame to appear; count from then.
-  await page.waitForFunction(() => window.__cat, null, { timeout: 10000 }).catch(() => {});
   await page.waitForTimeout(300);
   const before = await frames(page);
   await page.waitForTimeout(1200);
